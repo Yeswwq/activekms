@@ -1,0 +1,109 @@
+[package]
+name = "activekms"
+version = "0.1.0"
+edition = "2021"
+authors = ["yeswwq <wwq-q@qq.com"]
+description = "出厂辅助工具"
+license = "MIT"
+autotests = false
+
+[dependencies]
+anyhow = "1.0"
+thiserror = "1.0"
+ratatui = "0.29"
+crossterm = "0.28"
+tempfile = "3.20"
+chrono = { version = "0.4", features = ["serde"] }
+scopeguard = "1.2"
+uuid = { version = "1.0", features = ["v4"] }
+regex = "1.10"
+
+tokio = { version = "1.40", features = ["full"] }
+async-trait = "0.1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+parking_lot = "0.12"
+dashmap = "6.0"
+lazy_static = "1.5"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Threading",
+    "Win32_System_Registry",
+    "Win32_System_Console",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Environment",
+    "Win32_System_EventLog",
+    "Win32_System_Power",
+    "Win32_System_Memory",
+    "Win32_System_SystemServices",
+    "Win32_System_JobObjects",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Storage_FileSystem",
+    "Win32_Storage_StructuredStorage",
+    "Win32_Devices_DeviceAndDriverInstallation",
+    "Win32_NetworkManagement_WiFi",
+    "Win32_NetworkManagement_Ndis",
+    "Win32_NetworkManagement_IpHelper",
+    "Win32_Networking_WinSock",
+    "Win32_System_IO",
+    "Win32_System_Com",
+    "Win32_Media_Audio",
+    "Win32_Media",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_System_Diagnostics_Etw",
+] }
+self-replace = "1.5"
+com-policy-config = "0.6"
+
+[lib]
+name = "activekms"
+path = "src/lib.rs"
+
+[[bin]]
+name = "activekms"
+path = "src/main.rs"
+
+[[example]]
+name = "test_wifi_connection"
+path = "tests/test_wifi_connection.rs"
+
+[[example]]
+name = "test_wifi_protocol_scan"
+path = "tests/test_wifi_protocol_scan.rs"
+
+[[example]]
+name = "test_connect_simple"
+path = "tests/test_connect_simple.rs"
+
+[[example]]
+name = "test_self_delete"
+path = "tests/test_self_delete.rs"
+
+[[example]]
+name = "test_system_cleanup"
+path = "tests/test_system_cleanup.rs"
+
+[[example]]
+name = "test_audio_complete"
+path = "tests/test_audio_complete.rs"
+
+[[example]]
+name = "test_power_verification"
+path = "tests/test_power_verification.rs"
+
+[[example]]
+name = "test_wifi_cache_notification"
+path = "tests/test_wifi_cache_notification.rs"
+
+[[example]]
+name = "test_qihoo360"
+path = "tests/test_qihoo360.rs"
